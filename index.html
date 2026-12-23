@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>✨ SHEI-INALCANZABLE ✨</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  @keyframes pulseGlow {
+    0%, 100% { box-shadow: 0 0 18px rgba(245, 158, 11, 0.55), 0 0 36px rgba(255, 40, 184, 0.4); }
+    50% { box-shadow: 0 0 32px rgba(251, 191, 36, 0.9), 0 0 54px rgba(255, 40, 184, 0.65); }
+  }
+  @keyframes titleShimmer {
+    0%, 100% { text-shadow: 0 0 14px rgba(251, 191, 36, 0.6), 0 0 28px rgba(255, 40, 184, 0.35), 0 2px 10px rgba(0, 0, 0, 0.7); }
+    50% { text-shadow: 0 0 22px rgba(251, 191, 36, 0.95), 0 0 40px rgba(255, 40, 184, 0.7), 0 2px 10px rgba(0, 0, 0, 0.7); }
+  }
+  @keyframes mottoGlow {
+    0%, 100% { text-shadow: 0 0 8px #ffffff, 0 0 18px #ff28b8, 0 0 32px rgba(251, 191, 36, 0.65); }
+    50% { text-shadow: 0 0 10px #ffffff, 0 0 24px #ff28b8, 0 0 42px rgba(251, 191, 36, 0.9); }
+  }
+  @keyframes floatBubble {
+    0%, 100% { transform: translate(-50%, -50%) translateY(0px); }
+    50% { transform: translate(-50%, -50%) translateY(-4px); }
+  }
+  @keyframes liveBlink {
+    0%, 100% { opacity: 1; text-shadow: 0 0 8px #ff315e; }
+    50% { opacity: 0.45; text-shadow: none; }
+  }
+  @keyframes radioBorderPulse {
+    0%, 100% {
+      box-shadow: 0 0 20px rgba(255, 40, 184, 0.35), inset 0 0 16px rgba(255, 40, 184, 0.15);
+      border-color: #ff36bcaa;
+    }
+    50% {
+      box-shadow: 0 0 34px rgba(255, 40, 184, 0.65), 0 0 48px rgba(165, 0, 255, 0.4), inset 0 0 24px rgba(255, 40, 184, 0.3);
+      border-color: #ff8bd5;
+    }
+  }
+  @keyframes eqBounce {
+    0%, 100% { height: 4px; }
+    50% { height: 16px; }
+  }
+  @keyframes heartRise {
+    0% {
+      transform: translateY(0) translateX(0) scale(0.6) rotate(-10deg);
+      opacity: 0;
+    }
+    15% {
+      opacity: 0.9;
+    }
+    50% {
+      transform: translateY(-48vh) translateX(18px) scale(1.05) rotate(12deg);
+      opacity: 0.85;
+    }
+    85% {
+      opacity: 0.7;
+    }
+    100% {
+      transform: translateY(-108vh) translateX(-14px) scale(1.25) rotate(-15deg);
+      opacity: 0;
+    }
+  }
+
+  html, body {
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    height: 100vh !important;
+    max-height: 100vh !important;
+    background: linear-gradient(135deg, #4a153b 0%, #361245 50%, #240c38 100%) !important;
+    overflow: hidden !important;
+  }
+
+  .shei-btn { transition: all 0.25s ease; cursor: pointer; }
+  .shei-btn:hover { transform: translateY(-2px); filter: brightness(1.18); }
+  .shei-song-active {
+    background: linear-gradient(135deg, #ff28b8, #a500ff) !important;
+    border-color: #fbbf24 !important;
+    box-shadow: 0 0 18px rgba(255, 40, 184, 0.75), 0 0 10px rgba(251, 191, 36, 0.5) !important;
+  }
+  .shei-bubble { animation: floatBubble 2.8s ease-in-out infinite; transition: transform 0.2s ease, filter 0.2s ease; }
+  .shei-bubble:hover { filter: brightness(1.25); scale: 1.08; }
+  .radio-animated { animation: radioBorderPulse 3.5s infinite ease-in-out; }
+  .shei-title-glow { animation: titleShimmer 3.2s infinite ease-in-out; }
+  .shei-motto-cursive {
+    font-family: 'Dancing Script', 'Segoe Script', cursive;
+    color: #fff5fc;
+    font-size: clamp(24px, 3.8vh, 34px);
+    font-weight: 700;
+    letter-spacing: 1px;
+    line-height: 1.15;
+    margin: 0 0 clamp(4px, 0.8vh, 8px) 0;
+    animation: mottoGlow 3.2s infinite ease-in-out;
+  }
+  .shei-eq { display: inline-flex; align-items: flex-end; gap: 3px; height: 16px; margin-left: 8px; vertical-align: middle; }
+  .shei-eq span {
+    display: inline-block;
+    width: 3px;
+    height: 4px;
+    background: linear-gradient(180deg, #fbbf24, #ff28b8);
+    border-radius: 2px;
+    box-shadow: 0 0 6px #ff28b8;
+    animation: eqBounce 0.7s infinite ease-in-out;
+    animation-play-state: paused;
+  }
+  .shei-eq span:nth-child(2) { animation-delay: 0.15s; animation-duration: 0.55s; }
+  .shei-eq span:nth-child(3) { animation-delay: 0.3s; animation-duration: 0.8s; }
+  .shei-eq span:nth-child(4) { animation-delay: 0.1s; animation-duration: 0.6s; }
+  .shei-eq.is-playing span { animation-play-state: running; }
+
+  .shei-horizontal-wrapper {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    height: 100vh;
+    max-height: 100vh;
+    background: linear-gradient(135deg, #521742 0%, #3b134a 48%, #260d3d 100%);
+    color: #ffffff;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    box-sizing: border-box;
+    overflow: hidden;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  .shei-col-left {
+    position: relative;
+    width: 44%;
+    height: 100vh;
+    padding: clamp(14px, 2.4vh, 24px);
+    box-sizing: border-box;
+    background: radial-gradient(circle at center, #6b1d4f 0%, #45133d 55%, #2b0c2e 100%);
+    border-right: 2px solid #fbbf24;
+    overflow: hidden;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .shei-cover-frame {
+    position: relative;
+    max-height: 100%;
+    max-width: 100%;
+    width: auto;
+    height: auto;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 2px solid rgba(251, 191, 36, 0.85);
+    box-shadow: 0 0 28px rgba(255, 40, 184, 0.5), 0 0 14px rgba(251, 191, 36, 0.45);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 0;
+  }
+
+  .shei-cover-img {
+    display: block;
+    max-height: calc(100vh - clamp(32px, 5.2vh, 52px));
+    max-width: 100%;
+    width: auto;
+    height: auto;
+  }
+
+  .shei-col-right {
+    position: relative;
+    width: 56%;
+    height: 100vh;
+    padding: clamp(10px, 2vh, 22px) clamp(16px, 2.5vw, 32px);
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-align: center;
+    overflow: hidden;
+    background: radial-gradient(circle at top right, #631b52 0%, #3d144d 52%, #260d3d 100%);
+  }
+
+  .shei-hearts-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 1;
+  }
+  .shei-heart {
+    position: absolute;
+    bottom: -35px;
+    user-select: none;
+    pointer-events: none;
+    animation: heartRise linear infinite;
+  }
+
+  .shei-avatar-float {
+    position: absolute;
+    bottom: clamp(18px, 3vh, 30px);
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 25;
+    border-radius: 50%;
+    box-shadow: 0 0 34px rgba(255, 40, 184, 0.65);
+  }
+  .shei-avatar-img {
+    width: clamp(165px, 27vh, 235px);
+    height: clamp(165px, 27vh, 235px);
+    border-radius: 50%;
+    border: 4px solid #fbbf24;
+    animation: pulseGlow 3s infinite ease-in-out;
+    object-fit: cover;
+    object-position: 82% 25%;
+    background-color: #3b134a;
+    display: block;
+  }
+
+  @media (max-width: 860px) {
+    html, body {
+      height: auto !important;
+      max-height: none !important;
+      overflow-y: auto !important;
+    }
+    .shei-horizontal-wrapper {
+      flex-direction: column;
+      height: auto;
+      max-height: none;
+      overflow: visible;
+    }
+    .shei-col-left {
+      width: 100%;
+      height: auto;
+      min-height: 360px;
+      padding: 16px 16px 90px 16px;
+      border-right: none;
+      border-bottom: 2px solid #fbbf24;
+    }
+    .shei-cover-img {
+      max-height: 380px;
+    }
+    .shei-col-right {
+      width: 100%;
+      height: auto;
+      padding: 18px 16px 30px 16px;
+      overflow: visible;
+    }
+    .shei-avatar-float {
+      position: relative;
+      bottom: auto;
+      left: auto;
+      transform: none;
+      margin: -115px auto 10px auto;
+      display: inline-block;
+    }
+  }
+
+  .shei-protected-img {
+    pointer-events: none !important;
+    user-select: none !important;
+    -webkit-user-select: none !important;
+    -webkit-user-drag: none !important;
+    -webkit-touch-callout: none !important;
+  }
+  .shei-img-shield {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 5;
+    background: transparent;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  .shei-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(34, 11, 46, 0.94);
+    z-index: 99999;
+    overflow-y: scroll;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    padding: 25px 15px 60px 15px;
+    box-sizing: border-box;
+    text-align: center;
+  }
+  .shei-modal:target {
+    display: block;
+  }
+</style>
+</head>
+<body>
+
+<div id="shei-space-root" class="shei-horizontal-wrapper" oncontextmenu="return false;" ondragstart="return false;">
+
+  <!-- COLUMNA IZQUIERDA -->
+  <div id="inicio" class="shei-col-left">
+    <div class="shei-cover-frame">
+      <img src="https://xatimg.com/image/xG9VemWwujAP.gif" alt="Principal" class="shei-protected-img shei-cover-img" draggable="false">
+      <div class="shei-img-shield" oncontextmenu="return false;"></div>
+    </div>
+
+    <!-- Botón 1 -->
+    <a href="#foto1" class="shei-bubble" title="Haz clic para abrir" style="position: absolute; top: 13%; left: 74%; text-decoration: none; z-index: 15; display: flex; flex-direction: column; align-items: center;">
+      <div style="background: rgba(54, 16, 62, 0.92); backdrop-filter: blur(4px); color: #fbbf24; border: 1.5px solid #fbbf24; padding: 6px 15px; border-radius: 22px; font-size: 13px; font-weight: bold; white-space: nowrap; box-shadow: 0 5px 15px rgba(0,0,0,0.65), 0 0 10px rgba(251, 191, 36, 0.4);">💭 Ver 1</div>
+      <span style="width: 8px; height: 8px; background: #fbbf24; border-radius: 50%; margin-top: 3px; margin-right: 14px; box-shadow: 0 2px 5px rgba(0,0,0,0.65);"></span>
+      <span style="width: 5px; height: 5px; background: #fbbf24; border-radius: 50%; margin-top: 2px; margin-right: 22px; box-shadow: 0 2px 5px rgba(0,0,0,0.65);"></span>
+    </a>
+
+    <!-- Botón 2 -->
+    <a href="#foto2" class="shei-bubble" title="Haz clic para abrir" style="position: absolute; top: 27%; left: 80%; animation-delay: 0.4s; text-decoration: none; z-index: 15; display: flex; flex-direction: column; align-items: center;">
+      <div style="background: rgba(54, 16, 62, 0.92); backdrop-filter: blur(4px); color: #fbbf24; border: 1.5px solid #fbbf24; padding: 6px 15px; border-radius: 22px; font-size: 13px; font-weight: bold; white-space: nowrap; box-shadow: 0 5px 15px rgba(0,0,0,0.65), 0 0 10px rgba(251, 191, 36, 0.4);">💭 Ver 2</div>
+      <span style="width: 8px; height: 8px; background: #fbbf24; border-radius: 50%; margin-top: 3px; margin-right: 14px; box-shadow: 0 2px 5px rgba(0,0,0,0.65);"></span>
+      <span style="width: 5px; height: 5px; background: #fbbf24; border-radius: 50%; margin-top: 2px; margin-right: 22px; box-shadow: 0 2px 5px rgba(0,0,0,0.65);"></span>
+    </a>
+
+    <!-- Botón 3 -->
+    <a href="#foto3" class="shei-bubble" title="Haz clic para abrir" style="position: absolute; top: 41%; left: 74%; animation-delay: 0.8s; text-decoration: none; z-index: 15; display: flex; flex-direction: column; align-items: center;">
+      <div style="background: rgba(54, 16, 62, 0.92); backdrop-filter: blur(4px); color: #fbbf24; border: 1.5px solid #fbbf24; padding: 6px 15px; border-radius: 22px; font-size: 13px; font-weight: bold; white-space: nowrap; box-shadow: 0 5px 15px rgba(0,0,0,0.65), 0 0 10px rgba(251, 191, 36, 0.4);">💭 Ver 3</div>
+      <span style="width: 8px; height: 8px; background: #fbbf24; border-radius: 50%; margin-top: 3px; margin-right: 14px; box-shadow: 0 2px 5px rgba(0,0,0,0.65);"></span>
+      <span style="width: 5px; height: 5px; background: #fbbf24; border-radius: 50%; margin-top: 2px; margin-right: 22px; box-shadow: 0 2px 5px rgba(0,0,0,0.65);"></span>
+    </a>
+
+    <!-- Avatar Circular Ampliado y Centrado -->
+    <div class="shei-avatar-float">
+      <img src="https://xatimg.com/image/mgfi54cPSjmK.png" alt="Avatar" class="shei-protected-img shei-avatar-img" draggable="false">
+      <div class="shei-img-shield" oncontextmenu="return false;" style="border-radius: 50%;"></div>
+    </div>
+  </div>
+
+  <!-- COLUMNA DERECHA -->
+  <div class="shei-col-right">
+
+    <!-- Capa de corazones y destellos animados -->
+    <div class="shei-hearts-layer" aria-hidden="true">
+      <span class="shei-heart" style="left: 5%; font-size: 18px; color: #ff28b8; text-shadow: 0 0 10px #ff28b8, 0 0 22px #a500ff; animation-duration: 9s; animation-delay: -1s;">❤</span>
+      <span class="shei-heart" style="left: 12%; font-size: 14px; color: #fbbf24; text-shadow: 0 0 10px #fbbf24, 0 0 20px #ff28b8; animation-duration: 7.5s; animation-delay: -4s;">✦</span>
+      <span class="shei-heart" style="left: 19%; font-size: 22px; color: #ff6bd6; text-shadow: 0 0 10px #ff6bd6, 0 0 22px #ff28b8; animation-duration: 11s; animation-delay: -2.5s;">💖</span>
+      <span class="shei-heart" style="left: 27%; font-size: 15px; color: #e879f9; text-shadow: 0 0 10px #e879f9, 0 0 20px #a500ff; animation-duration: 8.5s; animation-delay: -6s;">♥</span>
+      <span class="shei-heart" style="left: 35%; font-size: 16px; color: #fbbf24; text-shadow: 0 0 10px #fbbf24, 0 0 20px #ff28b8; animation-duration: 10s; animation-delay: -3.2s;">✨</span>
+      <span class="shei-heart" style="left: 43%; font-size: 24px; color: #ff28b8; text-shadow: 0 0 12px #ff28b8, 0 0 26px #a500ff; animation-duration: 12s; animation-delay: -7.5s;">❤</span>
+      <span class="shei-heart" style="left: 51%; font-size: 15px; color: #ff8bd5; text-shadow: 0 0 10px #ff8bd5, 0 0 20px #ff28b8; animation-duration: 8s; animation-delay: -1.8s;">✦</span>
+      <span class="shei-heart" style="left: 58%; font-size: 20px; color: #fbbf24; text-shadow: 0 0 10px #fbbf24, 0 0 22px #ff28b8; animation-duration: 9.5s; animation-delay: -5.1s;">♥</span>
+      <span class="shei-heart" style="left: 66%; font-size: 23px; color: #ff28b8; text-shadow: 0 0 12px #ff28b8, 0 0 24px #a500ff; animation-duration: 10.5s; animation-delay: -8.4s;">💖</span>
+      <span class="shei-heart" style="left: 74%; font-size: 14px; color: #e879f9; text-shadow: 0 0 10px #e879f9, 0 0 20px #a500ff; animation-duration: 7.8s; animation-delay: -2.9s;">✨</span>
+      <span class="shei-heart" style="left: 81%; font-size: 21px; color: #ff6bd6; text-shadow: 0 0 10px #ff6bd6, 0 0 22px #ff28b8; animation-duration: 11.5s; animation-delay: -6.7s;">❤</span>
+      <span class="shei-heart" style="left: 88%; font-size: 16px; color: #fbbf24; text-shadow: 0 0 10px #fbbf24, 0 0 20px #ff28b8; animation-duration: 8.8s; animation-delay: -4.4s;">✦</span>
+      <span class="shei-heart" style="left: 94%; font-size: 19px; color: #ff28b8; text-shadow: 0 0 10px #ff28b8, 0 0 22px #a500ff; animation-duration: 9.2s; animation-delay: -9.1s;">♥</span>
+    </div>
+
+    <!-- Bloque Superior Compacto -->
+    <div style="position: relative; z-index: 2;">
+      <h2 class="shei-title-glow" style="margin: 0 0 clamp(2px, 0.6vh, 6px) 0; color: #fbbf24; font-size: clamp(22px, 3.2vh, 34px); font-weight: 900; letter-spacing: 2px;">
+        ✨ SHEI-INALCANZABLE ✨
+      </h2>
+
+      <!-- Lema Opción 2: Dancing Script Brillante -->
+      <div class="shei-motto-cursive">
+        Amor Propio
+      </div>
+
+      <div style="display: flex; align-items: center; justify-content: center; margin: 0 20px clamp(6px, 1.2vh, 12px) 20px; gap: 10px;">
+        <div style="flex: 1; height: 1px; background: linear-gradient(90deg, transparent, #fbbf24);"></div>
+        <span style="color: #fbbf24; font-size: 10px;">✦</span>
+        <div style="flex: 1; height: 1px; background: linear-gradient(90deg, #fbbf24, transparent);"></div>
+      </div>
+
+      <div style="margin: 0 auto; max-width: 680px; padding: clamp(8px, 1.4vh, 14px) 20px; background: rgba(46, 15, 58, 0.72); backdrop-filter: blur(6px); border: 1px solid rgba(251, 191, 36, 0.5); border-left: 4px solid #fbbf24; border-right: 4px solid #ff28b8; border-radius: 14px; box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35), inset 0 0 14px rgba(251, 191, 36, 0.08); line-height: 1.5; color: #fff5fc; font-size: clamp(12.5px, 1.75vh, 14.5px); font-style: italic; letter-spacing: 0.2px;">
+        <p style="margin: 0; text-shadow: 0 1px 4px rgba(0,0,0,0.6);">
+          <span style="color: #fbbf24; font-size: 16px; font-style: normal;">❝</span>
+          La vida es como un viaje en <b style="color: #fbbf24; font-style: normal; letter-spacing: 1.5px; text-shadow: 0 0 10px rgba(251, 191, 36, 0.6);">TREN</b>, en la siguiente parada pueden bajar, otras subir... pero <b style="color: #ff8bd5; font-weight: 700; text-shadow: 0 0 10px rgba(255, 40, 184, 0.5);">quien disfruta de ese viaje llega hasta el final</b>.
+          <span style="color: #ff8bd5; font-size: 16px; font-style: normal;">❞</span>
+        </p>
+      </div>
+
+      <!-- Botones: Yo soy Sheila (#sheila) + Tocando el alma + Illinois -->
+      <div style="margin-top: clamp(8px, 1.4vh, 14px);">
+        <a href="#sheila" class="shei-btn" style="display: inline-block; background: linear-gradient(135deg, #e11d48, #9f1239); color: #ffffff; text-decoration: none; padding: clamp(7px, 1.1vh, 9px) 20px; border-radius: 25px; font-weight: bold; font-size: 12.5px; margin: 3px 5px; border: 1px solid #fda4af; box-shadow: 0 4px 14px rgba(225, 29, 72, 0.45);">
+          ✨ Yo soy Sheila
+        </a>
+        <button id="shei-soul-btn" type="button" class="shei-btn" style="display: inline-block; background: rgba(68, 22, 79, 0.85); backdrop-filter: blur(4px); color: #fff5fc; text-decoration: none; padding: clamp(7px, 1.1vh, 9px) 20px; border-radius: 25px; font-weight: bold; font-size: 12.5px; margin: 3px 5px; border: 1px solid rgba(255, 54, 188, 0.6); box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25); font-family: inherit;">
+          💖 Tocando el alma
+        </button>
+        <a href="#illinois" class="shei-btn" style="display: inline-block; background: rgba(68, 22, 79, 0.85); backdrop-filter: blur(4px); color: #fff5fc; text-decoration: none; padding: clamp(7px, 1.1vh, 9px) 20px; border-radius: 25px; font-weight: bold; font-size: 12.5px; margin: 3px 5px; border: 1px solid rgba(255, 54, 188, 0.6); box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);">
+          🖼️ Illinois
+        </a>
+        <audio id="shei-soul-audio" preload="none" src="Ojitosbonitos.mp3" style="display: none;"></audio>
+      </div>
+    </div>
+
+    <!-- Separador interno neón hacia el Reproductor -->
+    <div style="position: relative; z-index: 2; display: flex; align-items: center; justify-content: center; margin: clamp(6px, 1.2vh, 12px) 20px; gap: 10px;">
+      <div style="flex: 1; height: 1px; background: linear-gradient(90deg, transparent, #ff28b8cc);"></div>
+      <span style="color: #ff8bd5; font-size: 9.5px; letter-spacing: 2px;">✦ RADIO ✦</span>
+      <div style="flex: 1; height: 1px; background: linear-gradient(90deg, #ff28b8cc, transparent);"></div>
+    </div>
+
+    <!-- Bloque Inferior: Reproductor -->
+    <div id="player" class="radio-animated" style="position: relative; z-index: 2; overflow: hidden; margin: 0 auto; width: 100%; max-width: 760px; padding: clamp(12px, 1.8vh, 18px); flex: 1; min-height: 0; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; border: 1px solid #ff36bcaa; border-radius: 16px; background: #260d3d; color: #fff5fc; text-align: left;">
+      <img src="https://xatimg.com/image/5vcBHXmZQW9Z.png" alt="Fondo Radio" class="shei-protected-img" draggable="false" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; opacity: 1; z-index: 1; display: block;">
+      <div oncontextmenu="return false;" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(180deg, rgba(38, 13, 61, 0.5) 0%, rgba(38, 13, 61, 0.2) 45%, rgba(38, 13, 61, 0.72) 100%); z-index: 1;"></div>
+      <div id="shei-notes-layer" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 4; overflow: hidden;"></div>
+
+      <div style="position: relative; z-index: 2; text-shadow: 0 1px 4px rgba(0,0,0,0.9); flex: 1; display: flex; flex-direction: column; justify-content: space-between;">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 10px;">
+          <div>
+            <div style="font-size: clamp(18px, 2.8vh, 28px); font-weight: 900; letter-spacing: 2.5px; line-height: 1.1; color: #fff5fc; text-shadow: 0 0 12px #ff28b8, 0 0 25px #a500ff, 0 2px 5px #000;">MUNDO ENCANTADO</div>
+            <div style="font-size: 8.5px; letter-spacing: 2px; color: #fbbf24; margin-top: 4px; font-weight: bold;">✦ TU RINCÓN MUSICAL ✦</div>
+          </div>
+          <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: flex-end;">
+            <div style="padding: 4px 11px; background: rgba(38, 13, 61, 0.72); border: 1px solid rgba(251, 191, 36, 0.65); border-radius: 20px; box-shadow: 0 0 10px rgba(251, 191, 36, 0.25); backdrop-filter: blur(4px); text-align: right; line-height: 1.2;">
+              <div id="shei-clock-date" style="font-size: 7.5px; letter-spacing: 1.2px; color: #ffd9ed; text-transform: uppercase; font-weight: 700;">-- --- ----</div>
+              <div id="shei-clock-time" style="font-size: 11px; letter-spacing: 1.5px; color: #fbbf24; font-weight: 900; text-shadow: 0 0 8px rgba(251, 191, 36, 0.55);">--:--:--</div>
+            </div>
+            <span style="display: inline-block; padding: 5px 11px; background: rgba(255, 49, 94, 0.22); border: 1px solid #ff367f; border-radius: 20px; color: #ffd9ed; font-size: 8.5px; font-weight: bold; letter-spacing: 1.5px; box-shadow: 0 0 10px #ff315e66; animation: liveBlink 2s infinite ease-in-out;">🔴 ON AIR</span>
+          </div>
+        </div>
+
+        <div style="padding: 6px 4px;">
+          <div style="padding: 8px 12px; border-left: 3px solid #ff28b8; border-radius: 0 10px 10px 0; background: rgba(38, 13, 61, 0.6); backdrop-filter: blur(4px); display: inline-block; max-width: 92%;">
+            <small style="display: block; color: #ff8bd5; font-size: 7.5px; letter-spacing: 2px; margin-bottom: 1px;">NOW PLAYING</small>
+            <div style="display: flex; align-items: center;">
+              <b id="shei-track" style="font-size: 12px; color: #fff5fc; word-break: break-word;">TRANSMISIÓN EN DIRECTO</b>
+              <div id="shei-eq" class="shei-eq" aria-hidden="true">
+                <span></span><span></span><span></span><span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div style="border: 1px solid rgba(255, 54, 188, 0.5); border-radius: 12px; padding: 9px 12px; background: rgba(38, 13, 61, 0.65); backdrop-filter: blur(6px); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+          <div>
+            <div style="font-size: 9px; letter-spacing: 1.5px; color: #ffd0f1;"><b>◈ DJ SOUND CONTROL</b></div>
+            <div id="shei-status" style="font-size: 7.5px; letter-spacing: 1.5px; color: #fbbf24; margin-top: 2px;">LISTO PARA REPRODUCIR</div>
+          </div>
+
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <div style="display: flex; align-items: center; gap: 6px; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 54, 188, 0.5); padding: 4px 9px; border-radius: 20px;">
+              <span id="shei-mute" title="Silenciar / Activar sonido" style="font-size: 11px; cursor: pointer; user-select: none;">🔊</span>
+              <input id="shei-vol" type="range" min="0" max="1" step="0.05" value="0.85" title="Volumen" style="width: 70px; accent-color: #ff28b8; cursor: pointer; background: transparent;">
+            </div>
+
+            <button id="shei-btn" type="button" class="shei-btn" style="background: linear-gradient(135deg, rgba(255, 40, 184, 0.5), rgba(165, 0, 255, 0.5)); color: #fff; border: 1px solid #ff36bc; border-radius: 25px; padding: 6px 18px; font-size: 11.5px; font-weight: bold; letter-spacing: 1.5px; cursor: pointer; box-shadow: 0 0 12px rgba(255, 40, 184, 0.5); text-shadow: 0 1px 3px #000;">▶ PLAY</button>
+          </div>
+
+          <audio id="shei-audio" preload="none" src="https://stream.zeno.fm/gxstf5c5k0hvv" style="display: none;"></audio>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Pantalla Completa Protegido para Botón ✨ Yo soy Sheila -->
+<div id="sheila" class="shei-modal" oncontextmenu="return false;" ondragstart="return false;">
+  <div style="position: relative; display: inline-block; max-width: 650px; width: 100%; margin: 0 auto 40px auto;">
+    <a href="#inicio" class="shei-btn" style="position: sticky; top: 10px; float: right; margin: 0 0 12px 0; background: linear-gradient(135deg, #e11d48, #9f1239); color: #fff; padding: 8px 18px; border-radius: 20px; font-size: 13px; font-weight: bold; text-decoration: none; border: 1px solid rgba(255,255,255,0.85); box-shadow: 0 4px 15px rgba(0,0,0,0.8); z-index: 100001;">✖ Cerrar</a>
+    <div style="position: relative; width: 100%; clear: both; border-radius: 14px; overflow: hidden; border: 2px solid #fbbf24; box-shadow: 0 10px 40px rgba(0,0,0,0.9);">
+      <img src="https://xatimg.com/image/3JtUBwpKUEZK.jpg" alt="Yo soy Sheila" class="shei-protected-img" draggable="false" style="width: 100%; height: auto; display: block;">
+      <div class="shei-img-shield" oncontextmenu="return false;"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Pantalla Completa Protegido para Nube 💭 Ver 1 -->
+<div id="foto1" class="shei-modal" oncontextmenu="return false;" ondragstart="return false;">
+  <div style="position: relative; display: inline-block; max-width: 650px; width: 100%; margin: 0 auto 40px auto;">
+    <a href="#inicio" class="shei-btn" style="position: sticky; top: 10px; float: right; margin: 0 0 12px 0; background: linear-gradient(135deg, #e11d48, #9f1239); color: #fff; padding: 8px 18px; border-radius: 20px; font-size: 13px; font-weight: bold; text-decoration: none; border: 1px solid rgba(255,255,255,0.85); box-shadow: 0 4px 15px rgba(0,0,0,0.8); z-index: 100001;">✖ Cerrar</a>
+    <div style="position: relative; width: 100%; clear: both; border-radius: 14px; overflow: hidden; border: 2px solid #fbbf24; box-shadow: 0 10px 40px rgba(0,0,0,0.9);">
+      <img src="https://xatimg.com/image/WsCcPhOpubcw.jpg" alt="Ver 1" class="shei-protected-img" draggable="false" style="width: 100%; height: auto; display: block;">
+      <div class="shei-img-shield" oncontextmenu="return false;"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Pantalla Completa Protegido para Nube 💭 Ver 2 -->
+<div id="foto2" class="shei-modal" oncontextmenu="return false;" ondragstart="return false;">
+  <div style="position: relative; display: inline-block; max-width: 650px; width: 100%; margin: 0 auto 40px auto;">
+    <a href="#inicio" class="shei-btn" style="position: sticky; top: 10px; float: right; margin: 0 0 12px 0; background: linear-gradient(135deg, #e11d48, #9f1239); color: #fff; padding: 8px 18px; border-radius: 20px; font-size: 13px; font-weight: bold; text-decoration: none; border: 1px solid rgba(255,255,255,0.85); box-shadow: 0 4px 15px rgba(0,0,0,0.8); z-index: 100001;">✖ Cerrar</a>
+    <div style="position: relative; width: 100%; clear: both; border-radius: 14px; overflow: hidden; border: 2px solid #fbbf24; box-shadow: 0 10px 40px rgba(0,0,0,0.9);">
+      <img src="https://xatimg.com/image/lzZDDw7M5zgc.jpg" alt="Ver 2" class="shei-protected-img" draggable="false" style="width: 100%; height: auto; display: block;">
+      <div class="shei-img-shield" oncontextmenu="return false;"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Pantalla Completa Protegido para Nube 💭 Ver 3 -->
+<div id="foto3" class="shei-modal" oncontextmenu="return false;" ondragstart="return false;">
+  <div style="position: relative; display: inline-block; max-width: 650px; width: 100%; margin: 0 auto 40px auto;">
+    <a href="#inicio" class="shei-btn" style="position: sticky; top: 10px; float: right; margin: 0 0 12px 0; background: linear-gradient(135deg, #e11d48, #9f1239); color: #fff; padding: 8px 18px; border-radius: 20px; font-size: 13px; font-weight: bold; text-decoration: none; border: 1px solid rgba(255,255,255,0.85); box-shadow: 0 4px 15px rgba(0,0,0,0.8); z-index: 100001;">✖ Cerrar</a>
+    <div style="position: relative; width: 100%; clear: both; border-radius: 14px; overflow: hidden; border: 2px solid #fbbf24; box-shadow: 0 10px 40px rgba(0,0,0,0.9);">
+      <img src="https://xatimg.com/image/SxRAFpXhY68w.jpg" alt="Ver 3" class="shei-protected-img" draggable="false" style="width: 100%; height: auto; display: block;">
+      <div class="shei-img-shield" oncontextmenu="return false;"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Galería Protegida: 🖼️ Illinois (16 imágenes) -->
+<div id="illinois" class="shei-modal" oncontextmenu="return false;" ondragstart="return false;">
+  <div style="position: relative; display: inline-block; max-width: 720px; width: 100%; margin: 0 auto 50px auto;">
+    <a href="#inicio" class="shei-btn" style="position: sticky; top: 10px; float: right; margin: 0 0 14px 0; background: linear-gradient(135deg, #e11d48, #9f1239); color: #fff; padding: 8px 18px; border-radius: 20px; font-size: 13px; font-weight: bold; text-decoration: none; border: 1px solid rgba(255,255,255,0.85); box-shadow: 0 4px 15px rgba(0,0,0,0.8); z-index: 100001;">✖ Cerrar</a>
+    <div style="clear: both; margin-bottom: 18px; padding: 10px 20px; border-radius: 16px; background: rgba(54, 16, 62, 0.85); border: 1px solid rgba(251, 191, 36, 0.65); box-shadow: 0 0 20px rgba(255, 40, 184, 0.35);">
+      <h3 style="margin: 0; color: #fbbf24; font-size: 22px; font-weight: 900; letter-spacing: 2px; text-shadow: 0 0 12px rgba(251, 191, 36, 0.6);">🖼️ GALERÍA ILLINOIS ✨</h3>
+    </div>
+    <div style="width: 100%;">
+      <div style="position: relative; width: 100%; margin-bottom: 20px; border-radius: 14px; overflow: hidden; border: 2px solid rgba(251, 191, 36, 0.85); box-shadow: 0 8px 28px rgba(0,0,0,0.85), 0 0 16px rgba(255, 40, 184, 0.35);">
+        <img src="https://xatimg.com/image/t2ofRpxQgG1C.jpg" alt="Illinois 1" loading="lazy" class="shei-protected-img" draggable="false" style="width: 100%; height: auto; display: block;">
+        <div class="shei-img-shield" oncontextmenu="return false;"></div>
+      </div>
+      <div style="position: relative; width: 100%; margin-bottom: 20px; border-radius: 14px; overflow: hidden; border: 2px solid rgba(251, 191, 36, 0.85); box-shadow: 0 8px 28px rgba(0,0,0,0.85), 0 0 16px rgba(255, 40, 184, 0.35);">
+        <img src="https://xatimg.com/image/FYunSthDcIhy.jpg" alt="Illinois 2" loading="lazy" class="shei-protected-img" draggable="false" style="width: 100%; height: auto; display: block;">
+        <div class="shei-img-shield" oncontextmenu="return false;"></div>
+      </div>
+      <div style="position: relative; width: 100%; margin-bottom: 20px; border-radius: 14px; overflow: hidden; border: 2px solid rgba(251, 191, 36, 0.85); box-shadow: 0 8px 28px rgba(0,0,0,0.85), 0 0 16px rgba(255, 40, 184, 0.35);">
+        <img src="https://xatimg.com/image/NEI2uTnc8Agf.jpg" alt="Illinois 3" loading="lazy" class="shei-protected-img" draggable="false" style="width: 100%; height: auto; display: block;">
+        <div class="shei-img-shield" oncontextmenu="return false;"></div>
+      </div>
+      <div style="position: relative; width: 100%; margin-bottom: 20px; border-radius: 14px; overflow: hidden; border: 2px solid rgba(251, 191, 36, 0.85); box-shadow: 0 8px 28px rgba(0,0,0,0.85), 0 0 16px rgba(255, 40, 184, 0.35);">
+        <img src="https://xatimg.com/image/CVbsmUx7fCFP.jpg" alt="Illinois 4" loading="lazy" class="shei-protected-img" draggable="false" style="width: 100%; height: auto; display: block;">
+        <div class="shei-img-shield" oncontextmenu="return false;"></div>
+      </div>
+      <div style="position: relative; width: 100%; margin-bottom: 20px; border-radius: 14px; overflow: hidden; border: 2px solid rgba(251, 191, 36, 0.85); box-shadow: 0 8px 28px rgba(0,0,0,0.85), 0 0 16px rgba(255, 40, 184, 0.35);">
+        <img src="https://xatimg.com/image/MQJEdXKmSBQt.jpg" alt="Illinois 5" loading="lazy" class="shei-protected-img" draggable="false" style="width: 100%; height: auto; display: block;">
+        <div class="shei-img-shield" oncontextmenu="return false;"></div>
+      </div>
+      <div style="position: relative; width: 100%; margin-bottom: 20px; border-radius: 14px; overflow: hidden; border: 2px solid rgba(251, 191, 36, 0.85); box-shadow: 0 8px 28px rgba(0,0,0,0.85), 0 0 16px rgba(255, 40, 184, 0.35);">
+        <img src="https://xatimg.com/image/9jM3omlH1Xcs.jpg" alt="Illinois 6" loading="lazy" class="shei-protected-img" draggable="false" style="width: 100%; height: auto; display: block;">
+        <div class="shei-img-shield" oncontextmenu="return false;"></div>
+      </div>
+      <div style="position: relative; width: 100%; margin-bottom: 20px; border-radius: 14px; overflow: hidden; border: 2px solid rgba(251, 191, 36, 0.85); box-shadow: 0 8px 28px rgba(0,0,0,0.85), 0 0 16px rgba(255, 40, 184, 0.35);">
+        <img src="https://xatimg.com/image/y8claGZgXowi.jpg" alt="Illinois 7" loading="lazy" class="shei-protected-img" draggable="false" style="width: 100%; height: auto; display: block;">
+        <div class="shei-img-shield" oncontextmenu="return false;"></div>
+      </div>
+      <div style="position: relative; width: 100%; margin-bottom: 20px; border-radius: 14px; overflow: hidden; border: 2px solid rgba(251, 191, 36, 0.85); box-shadow: 0 8px 28px rgba(0,0,0,0.85), 0 0 16px rgba(255, 40, 184, 0.35);">
+        <img src="https://xatimg.com/image/pJoY5tGRR2Z1.jpg" alt="Illinois 8" loading="lazy" class="shei-protected-img" draggable="false" style="width: 100%; height: auto; display: block;">
+        <div class="shei-img-shield" oncontextmenu="return false;"></div>
+      </div>
+      <div style="position: relative; width: 100%; margin-bottom: 20px; border-radius: 14px; overflow: hidden; border: 2px solid rgba(251, 191, 36, 0.85); box-shadow: 0 8px 28px rgba(0,0,0,0.85), 0 0 16px rgba(255, 40, 184, 0.35);">
+        <img src="https://xatimg.com/image/Eltrqm4zGbfY.jpg" alt="Illinois 9" loading="lazy" class="shei-protected-img" draggable="false" style="width: 100%; height: auto; display: block;">
+        <div class="shei-img-shield" oncontextmenu="return false;"></div>
+      </div>
+      <div style="position: relative; width: 100%; margin-bottom: 20px; border-radius: 14px; overflow: hidden; border: 2px solid rgba(251, 191, 36, 0.85); box-shadow: 0 8px 28px rgba(0,0,0,0.85), 0 0 16px rgba(255, 40, 184, 0.35);">
+        <img src="https://xatimg.com/image/vHj6fiD296zK.jpg" alt="Illinois 10" loading="lazy" class="shei-protected-img" draggable="false" style="width: 100%; height: auto; display: block;">
+        <div class="shei-img-shield" oncontextmenu="return false;"></div>
+      </div>
+      <div style="position: relative; width: 100%; margin-bottom: 20px; border-radius: 14px; overflow: hidden; border: 2px solid rgba(251, 191, 36, 0.85); box-shadow: 0 8px 28px rgba(0,0,0,0.85), 0 0 16px rgba(255, 40, 184, 0.35);">
+        <img src="https://xatimg.com/image/scRdRxUhQuoY.jpg" alt="Illinois 11" loading="lazy" class="shei-protected-img" draggable="false" style="width: 100%; height: auto; display: block;">
+        <div class="shei-img-shield" oncontextmenu="return false;"></div>
+      </div>
+      <div style="position: relative; width: 100%; margin-bottom: 20px; border-radius: 14px; overflow: hidden; border: 2px solid rgba(251, 191, 36, 0.85); box-shadow: 0 8px 28px rgba(0,0,0,0.85), 0 0 16px rgba(255, 40, 184, 0.35);">
+        <img src="https://xatimg.com/image/wVmlVaFpxUOT.jpg" alt="Illinois 12" loading="lazy" class="shei-protected-img" draggable="false" style="width: 100%; height: auto; display: block;">
+        <div class="shei-img-shield" oncontextmenu="return false;"></div>
+      </div>
+      <div style="position: relative; width: 100%; margin-bottom: 20px; border-radius: 14px; overflow: hidden; border: 2px solid rgba(251, 191, 36, 0.85); box-shadow: 0 8px 28px rgba(0,0,0,0.85), 0 0 16px rgba(255, 40, 184, 0.35);">
+        <img src="https://xatimg.com/image/VW7x6oGNG5ux.jpg" alt="Illinois 13" loading="lazy" class="shei-protected-img" draggable="false" style="width: 100%; height: auto; display: block;">
+        <div class="shei-img-shield" oncontextmenu="return false;"></div>
+      </div>
+      <div style="position: relative; width: 100%; margin-bottom: 20px; border-radius: 14px; overflow: hidden; border: 2px solid rgba(251, 191, 36, 0.85); box-shadow: 0 8px 28px rgba(0,0,0,0.85), 0 0 16px rgba(255, 40, 184, 0.35);">
+        <img src="https://xatimg.com/image/dj5iJemVbA5R.jpg" alt="Illinois 14" loading="lazy" class="shei-protected-img" draggable="false" style="width: 100%; height: auto; display: block;">
+        <div class="shei-img-shield" oncontextmenu="return false;"></div>
+      </div>
+      <div style="position: relative; width: 100%; margin-bottom: 20px; border-radius: 14px; overflow: hidden; border: 2px solid rgba(251, 191, 36, 0.85); box-shadow: 0 8px 28px rgba(0,0,0,0.85), 0 0 16px rgba(255, 40, 184, 0.35);">
+        <img src="https://xatimg.com/image/h805TdZNoImp.jpg" alt="Illinois 15" loading="lazy" class="shei-protected-img" draggable="false" style="width: 100%; height: auto; display: block;">
+        <div class="shei-img-shield" oncontextmenu="return false;"></div>
+      </div>
+      <div style="position: relative; width: 100%; margin-bottom: 20px; border-radius: 14px; overflow: hidden; border: 2px solid rgba(251, 191, 36, 0.85); box-shadow: 0 8px 28px rgba(0,0,0,0.85), 0 0 16px rgba(255, 40, 184, 0.35);">
+        <img src="https://xatimg.com/image/l6DYObhwrtnR.jpg" alt="Illinois 16" loading="lazy" class="shei-protected-img" draggable="false" style="width: 100%; height: auto; display: block;">
+        <div class="shei-img-shield" oncontextmenu="return false;"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var cDate = document.getElementById('shei-clock-date'),
+      cTime = document.getElementById('shei-clock-time'),
+      dias = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'],
+      meses = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
+
+  function pad2(n) { return n < 10 ? '0' + n : n; }
+
+  function updateVisitorClock() {
+    var now = new Date();
+    if (cDate) {
+      cDate.textContent = dias[now.getDay()] + ', ' + pad2(now.getDate()) + ' ' + meses[now.getMonth()] + ' ' + now.getFullYear();
+    }
+    if (cTime) {
+      cTime.textContent = pad2(now.getHours()) + ':' + pad2(now.getMinutes()) + ':' + pad2(now.getSeconds());
+    }
+  }
+  updateVisitorClock();
+  setInterval(updateVisitorClock, 1000);
+
+  document.addEventListener('contextmenu', function(ev) {
+    ev.preventDefault();
+    return false;
+  });
+
+  document.addEventListener('keydown', function(ev) {
+    if (
+      ev.key === 'F12' ||
+      ev.keyCode === 123 ||
+      (ev.ctrlKey && ev.shiftKey && (ev.key === 'I' || ev.key === 'i' || ev.key === 'J' || ev.key === 'j' || ev.key === 'C' || ev.key === 'c')) ||
+      (ev.ctrlKey && (ev.key === 'U' || ev.key === 'u' || ev.key === 'S' || ev.key === 's' || ev.key === 'C' || ev.key === 'c'))
+    ) {
+      ev.preventDefault();
+      return false;
+    }
+  });
+
+  var protectedEls = document.querySelectorAll('#shei-space-root, .shei-modal');
+  protectedEls.forEach(function(el) {
+    el.addEventListener('contextmenu', function(ev) { ev.preventDefault(); return false; });
+    el.addEventListener('dragstart', function(ev) { ev.preventDefault(); return false; });
+    el.addEventListener('selectstart', function(ev) { ev.preventDefault(); return false; });
+  });
+
+  var a = document.getElementById('shei-audio'),
+      b = document.getElementById('shei-btn'),
+      soulBtn = document.getElementById('shei-soul-btn'),
+      soulAudio = document.getElementById('shei-soul-audio'),
+      t = document.getElementById('shei-track'),
+      v = document.getElementById('shei-vol'),
+      mBtn = document.getElementById('shei-mute'),
+      eq = document.getElementById('shei-eq'),
+      st = document.getElementById('shei-status'),
+      layer = document.getElementById('shei-notes-layer'),
+      e = new EventSource('https://api.zeno.fm/mounts/metadata/subscribe/gxstf5c5k0hvv'),
+      notesTimer = null,
+      lastVol = 0.85;
+
+  function setPlayingState(playing) {
+    if (b) b.innerHTML = playing ? '⏸ PAUSE' : '▶ PLAY';
+    if (eq) {
+      if (playing) eq.classList.add('is-playing');
+      else eq.classList.remove('is-playing');
+    }
+    if (st) st.textContent = playing ? 'EN VIVO · SONANDO AHORA' : 'EN PAUSA';
+    if (playing && !notesTimer) {
+      spawnNote();
+      notesTimer = setInterval(spawnNote, 450);
+    } else if (!playing && notesTimer) {
+      clearInterval(notesTimer);
+      notesTimer = null;
+    }
+  }
+
+  function setSoulState(playing) {
+    if (!soulBtn) return;
+    if (playing) {
+      soulBtn.innerHTML = '⏸ Pausar canción';
+      soulBtn.classList.add('shei-song-active');
+    } else {
+      soulBtn.innerHTML = '💖 Tocando el alma';
+      soulBtn.classList.remove('shei-song-active');
+    }
+  }
+
+  if (soulBtn && soulAudio) {
+    soulAudio.volume = 0.85;
+    soulBtn.onclick = function() {
+      if (soulAudio.paused) {
+        if (a && !a.paused) {
+          a.pause();
+          setPlayingState(false);
+        }
+        soulAudio.play().then(function() {
+          setSoulState(true);
+        }).catch(function() {
+          setSoulState(false);
+        });
+      } else {
+        soulAudio.pause();
+        setSoulState(false);
+      }
+    };
+    soulAudio.onended = function() {
+      setSoulState(false);
+    };
+  }
+
+  if (a && v) {
+    a.volume = 0.85;
+    v.oninput = function() {
+      a.volume = this.value;
+      if (soulAudio) soulAudio.volume = this.value;
+      if (this.value > 0) lastVol = this.value;
+      if (mBtn) mBtn.textContent = (this.value == 0) ? '🔇' : '🔊';
+    };
+  }
+
+  if (mBtn && a && v) {
+    mBtn.onclick = function() {
+      if (a.volume > 0) {
+        lastVol = a.volume;
+        a.volume = 0;
+        if (soulAudio) soulAudio.volume = 0;
+        v.value = 0;
+        mBtn.textContent = '🔇';
+      } else {
+        a.volume = lastVol || 0.85;
+        if (soulAudio) soulAudio.volume = a.volume;
+        v.value = a.volume;
+        mBtn.textContent = '🔊';
+      }
+    };
+  }
+
+  if (b && a) {
+    b.onclick = function() {
+      if (a.paused) {
+        if (soulAudio && !soulAudio.paused) {
+          soulAudio.pause();
+          setSoulState(false);
+        }
+        if (st) st.textContent = 'CONECTANDO...';
+        a.play().then(function() {
+          setPlayingState(true);
+        }).catch(function() {
+          if (st) st.textContent = 'ERROR AL CONECTAR';
+        });
+      } else {
+        a.pause();
+        setPlayingState(false);
+      }
+    };
+  }
+
+  e.onmessage = function(m) {
+    try {
+      var d = JSON.parse(m.data);
+      if (d.streamTitle && t) t.textContent = d.streamTitle;
+    } catch(r) {}
+  };
+
+  var symbols = ['♪', '♫', '♬', '♩'];
+  var glows = [
+    '0 0 6px #ffffff, 0 0 14px #ff28b8, 0 0 26px #ff28b8, 0 0 38px #a500ff',
+    '0 0 6px #ffffff, 0 0 14px #d946ef, 0 0 26px #a500ff, 0 0 38px #ff28b8',
+    '0 0 6px #ffffff, 0 0 14px #ff367f, 0 0 26px #ff28b8, 0 0 38px #e879f9'
+  ];
+
+  function spawnNote() {
+    if (!layer) return;
+    var note = document.createElement('span');
+    var sym = symbols[Math.floor(Math.random() * symbols.length)];
+    var glow = glows[Math.floor(Math.random() * glows.length)];
+    var startX = 4 + Math.random() * 90;
+    var size = 19 + Math.floor(Math.random() * 14);
+    var duration = 2800 + Math.floor(Math.random() * 2000);
+    var driftX = (Math.random() - 0.5) * 90;
+    var rotStart = (Math.random() - 0.5) * 40;
+    var rotEnd = rotStart + (Math.random() - 0.5) * 60;
+
+    note.textContent = sym;
+    note.style.position = 'absolute';
+    note.style.left = startX + '%';
+    note.style.bottom = '-10px';
+    note.style.fontSize = size + 'px';
+    note.style.fontWeight = 'bold';
+    note.style.color = '#ffffff';
+    note.style.textShadow = glow;
+    note.style.pointerEvents = 'none';
+    note.style.userSelect = 'none';
+    layer.appendChild(note);
+
+    if (note.animate) {
+      var anim = note.animate([
+        { transform: 'translate(0px, 10px) rotate(' + rotStart + 'deg) scale(0.6)', opacity: 0 },
+        { opacity: 1, offset: 0.18 },
+        { transform: 'translate(' + (driftX * 0.5) + 'px, -140px) rotate(' + ((rotStart + rotEnd) / 2) + 'deg) scale(1.15)', opacity: 0.95, offset: 0.55 },
+        { transform: 'translate(' + driftX + 'px, -295px) rotate(' + rotEnd + 'deg) scale(0.85)', opacity: 0 }
+      ], {
+        duration: duration,
+        easing: 'ease-out',
+        fill: 'forwards'
+      });
+      anim.onfinish = function() {
+        if (note.parentNode) note.parentNode.removeChild(note);
+      };
+    } else {
+      setTimeout(function() {
+        if (note.parentNode) note.parentNode.removeChild(note);
+      }, duration);
+    }
+  }
+})();
+</script>
+</body>
+</html>
